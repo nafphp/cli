@@ -14,8 +14,9 @@ abstract class AbstractCommand
     private string $title       = '';
     private string $description = '';
 
-    private array $arguments = [];
-    private array $options   = [];
+    private bool $rejectUnknownOptions = false;
+    private array $arguments           = [];
+    private array $options             = [];
 
     public function __construct()
     {
@@ -28,9 +29,17 @@ abstract class AbstractCommand
     public function getDefinition(): array
     {
         return [
+            ...($this->rejectUnknownOptions ? ['strictOptions' => true] : []),
             'arguments' => $this->arguments,
             'options'   => $this->options,
         ];
+    }
+
+    protected function strictOptions(): self
+    {
+        $this->rejectUnknownOptions = true;
+
+        return $this;
     }
 
     protected function addArgument(string $name, bool $optional = false): self
