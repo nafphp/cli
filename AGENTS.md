@@ -68,6 +68,10 @@ registration. Inspect the existing commands for argument, option and help conven
 Keep `NAME`, registration, help text and documented invocations aligned. Plugin discovery
 is not proof its command-registry binding has already booted; respect dependency order.
 
+Use `strictOptions()` in configure() to reject unknown options before run(). Keep it opt-in.
+Use `Input::prompt()` for validated answers and `secret()` for passwords. Preserve the existing
+`ask()` signature and history behavior. Test both piped input and terminal cancellation.
+
 ## Verify
 
 Run `composer test` and `composer validate --strict`. Exercise changed commands through the
